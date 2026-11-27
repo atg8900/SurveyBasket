@@ -1,32 +1,50 @@
-
 # Survey Basket API
 
-A production-style RESTful Web API for managing surveys, built with **ASP.NET Core 10** and **Entity Framework Core**. The project goes beyond basic CRUD and focuses on the practices used in real-world backend systems: security, performance, observability, and maintainability.
+A production-style RESTful Web API for creating and managing surveys, built with **ASP.NET Core 10** and **Entity Framework Core**. The project goes beyond basic CRUD and focuses on the practices used in real-world backend systems: security, performance, observability, and maintainability.
+
+## Live Demo
+
+🔗 [API Documentation (Scalar)](https://surveybasket1.runasp.net/scalar/v1)
+
+## About the Project
+
+Survey Basket is a backend system that lets organizations create polls and collect answers from users. Administrators build polls with multiple questions and answer options, while users sign in, answer each poll once, and the system calculates the results and statistics.
+
+### What the system does
+
+- **Admins** create and manage polls, questions, and users, and control what each role is allowed to do.
+- **Users** register, confirm their email, log in, view available polls, and submit their votes.
+- **Results & statistics** are available per poll: number of votes, votes per day, votes per question, and votes per answer.
+- **Background jobs** send notifications (such as a new poll announcement) without slowing down the API.
 
 ## Features
 
-- **Authentication & Authorization**
-  - JWT Authentication with Refresh Tokens
-  - Permission-Based Authorization
-  - Email Confirmation
-- **Architecture & Code Quality**
-  - Result Pattern for error handling
-  - Global Exception Handling
-  - Options Pattern
-  - FluentValidation for request validation
-  - Mapster for object mapping
-- **Performance & Reliability**
-  - Hybrid Cache
-  - Rate Limiting
-  - Health Checks
-  - Pagination, Filtering & Sorting
-- **Background Processing & Logging**
-  - Background Jobs using Hangfire
-  - Audit Logging & Structured Logging with Serilog
-- **API Design**
-  - API Versioning
-  - CORS Configuration
-  - Swagger / OpenAPI documentation
+### Authentication & Authorization
+- JWT Authentication with Refresh Tokens
+- Permission-Based Authorization (roles and fine-grained permissions)
+- Email Confirmation
+
+### Architecture & Code Quality
+- Result Pattern for predictable error handling
+- Global Exception Handling
+- Options Pattern for strongly typed configuration
+- FluentValidation for request validation
+- Mapster for object mapping
+
+### Performance & Reliability
+- Hybrid Cache
+- Rate Limiting
+- Health Checks
+- Pagination, Filtering & Sorting
+
+### Background Processing & Logging
+- Background Jobs using Hangfire
+- Audit Logging & Structured Logging with Serilog
+
+### API Design
+- API Versioning
+- CORS Configuration
+- OpenAPI documentation with Scalar
 
 ## Tech Stack
 
@@ -39,7 +57,7 @@ A production-style RESTful Web API for managing surveys, built with **ASP.NET Co
 | Logging | Serilog |
 | Validation | FluentValidation |
 | Mapping | Mapster |
-| Documentation | Swagger |
+| Documentation | OpenAPI + Scalar |
 
 ## Getting Started
 
@@ -76,13 +94,8 @@ A production-style RESTful Web API for managing surveys, built with **ASP.NET Co
    dotnet run
    ```
 
-5. Open Swagger at `https://localhost:<port>/swagger`.
+5. Open the API docs at `https://localhost:<port>/scalar/v1`.
 
 ## What I Learned
 
-Designing secure and scalable APIs, improving performance with caching and background jobs, and writing clean, maintainable code.
-
-## Author
-
-**Nourhan Gamil ElTalawy**
-Full Stack .NET Developer
+Designing secure and scalable APIs, improving performance with caching and background jobs, protecting applications with authentication and rate limiting, and writing clean, maintainable code.
